@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotherHelp.in - Trusted Pregnancy Care at Your Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'inter': ['Inter', 'sans-serif'] },
+                    colors: {
+                        trust: { 50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d' },
+                        care: { 50:'#fff1f2',100:'#ffe4e6',200:'#fecdd3',300:'#fda4af',400:'#fb7185',500:'#f43f5e',600:'#e11d48' },
+                        med: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+        @keyframes pulse-ring { 0%{transform:scale(1);opacity:0.8} 100%{transform:scale(1.6);opacity:0} }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes heartbeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.12)} 30%{transform:scale(1)} 45%{transform:scale(1.12)} 75%{transform:scale(1)} }
+        @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+        @keyframes glow { 0%,100%{box-shadow:0 0 20px rgba(244,63,94,0.15)} 50%{box-shadow:0 0 40px rgba(244,63,94,0.3)} }
+
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-fadeInUp { animation: fadeInUp 0.7s ease-out forwards; }
+        .animate-heartbeat { animation: heartbeat 1.8s ease-in-out infinite; }
+        .animate-glow { animation: glow 2s ease-in-out infinite; }
+
+        .gradient-hero { background: linear-gradient(180deg, #0f172a 0%, #1e293b 40%, #1e293b 100%); }
+        .gradient-text-hero { background: linear-gradient(to bottom, #ffffff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .gradient-text-care { background: linear-gradient(135deg, #f43f5e, #fb7185); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .gradient-text-trust { background: linear-gradient(135deg, #22c55e, #4ade80); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .btn-shine { position:relative; overflow:hidden; }
+        .btn-shine::after { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); background-size: 200% 100%; animation: shimmer 3s infinite; }
+
+        .hospital-card { background: white; border: 1px solid #e2e8f0; border-radius: 16px; transition: all 0.3s; }
+        .hospital-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.08); transform: translateY(-2px); }
+
+        .trust-badge { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #bbf7d0; }
+        .help-badge { background: linear-gradient(135deg, #fff1f2, #ffe4e6); border: 1px solid #fecdd3; }
+
+        .pulse-ring::before { content:''; position:absolute; inset:-10px; border-radius:50%; border:2px solid #ef4444; animation: pulse-ring 1.5s cubic-bezier(0.4,0,0.6,1) infinite; }
+
+        .modal-overlay { backdrop-filter: blur(8px); background: rgba(15,23,42,0.7); }
+
+        .toast { position:fixed; bottom:30px; right:30px; padding:16px 24px; border-radius:12px; background: white; border: 1px solid #e2e8f0; color: #0f172a; z-index:9999; transform:translateY(100px); opacity:0; transition:all 0.4s ease; box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .toast.show { transform:translateY(0); opacity:1; }
+
+        input, select, textarea { background: #f8fafc !important; border: 1.5px solid #e2e8f0 !important; color: #0f172a !important; transition: all 0.2s; border-radius: 10px !important; }
+        input:focus, select:focus, textarea:focus { outline: none !important; border-color: #f43f5e !important; box-shadow: 0 0 0 3px rgba(244,63,94,0.1) !important; }
+        input::placeholder, textarea::placeholder { color: #94a3b8 !important; }
+        select option { background: white; color: #0f172a; }
+
+        .membership-popular { border: 2px solid #f43f5e !important; box-shadow: 0 0 30px rgba(244,63,94,0.12); }
+        .top-bar { background: linear-gradient(90deg, #0f172a, #1e293b); }
+        .logo-mother-child { width: 42px; height: 42px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <div id="toast" class="toast">
+        <div class="flex items-center gap-3">
+            <span class="iconify text-green-500" data-icon="lucide:check-circle-2" data-width="20"></span>
+            <span id="toastMsg" class="text-sm font-medium">Success!</span>
+        </div>
+    </div>
+
+    <!-- TOP TRUST BAR -->
+    <div class="top-bar text-white py-2 px-4 text-center">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-4 md:gap-8 text-[11px]">
+            <span class="flex items-center gap-1.5"><span class="iconify text-green-400" data-icon="lucide:shield-check" data-width="13"></span> Verified & Trusted Platform</span>
+            <span class="flex items-center gap-1.5"><span class="iconify text-blue-400" data-icon="lucide:stethoscope" data-width="13"></span> 25+ Certified Doctors</span>
+            <span class="flex items-center gap-1.5"><span class="iconify text-rose-400" data-icon="lucide:heart-pulse" data-width="13"></span> 500+ Happy Mothers</span>
+            <span class="flex items-center gap-1.5"><span class="iconify text-amber-400" data-icon="lucide:clock" data-width="13"></span> 24/7 Emergency Available</span>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-white/95 border-b border-slate-200" style="backdrop-filter:blur(12px)">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <svg class="logo-mother-child" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="22" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2"/>
+                    <circle cx="20" cy="17" r="5" fill="#F43F5E"/>
+                    <path d="M15 15 Q14 10 20 9 Q26 8 25 15" fill="#0f172a"/>
+                    <path d="M14 22 Q14 34 20 35 Q26 34 26 22 Z" fill="#F43F5E" opacity="0.8"/>
+                    <path d="M14 24 Q10 28 13 30" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <path d="M26 24 Q30 27 28 30" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <circle cx="29" cy="26" r="4" fill="#FBBF24"/>
+                    <circle cx="28" cy="25.5" r="0.6" fill="#0f172a"/>
+                    <circle cx="30.2" cy="25.5" r="0.6" fill="#0f172a"/>
+                    <path d="M28.5 27.5 Q29 28 29.8 27.5" stroke="#0f172a" stroke-width="0.5" fill="none" stroke-linecap="round"/>
+                    <path d="M24 8 C24 6,26 5,26.5 7 C27 5,29 6,29 8 C29 10,26.5 11.5,26.5 11.5 C26.5 11.5,24 10,24 8Z" fill="#EF4444"/>
+                    <text x="34" y="42" font-size="6" font-weight="700" fill="#F43F5E" font-family="Inter">.in</text>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="text-base font-bold text-slate-900 leading-tight tracking-tight">Mother<span class="text-rose-500">Help</span></span>
+                    <span class="text-[9px] text-slate-400 font-medium tracking-widest uppercase -mt-0.5">Trust · Help · Care</span>
+                </div>
+            </a>
+            <div class="hidden lg:flex items-center gap-1">
+                <a href="#services" class="text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2 rounded-lg transition-all font-medium">Services</a>
+                <a href="#doctors" class="text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2 rounded-lg transition-all font-medium">Doctors</a>
+                <a href="#appointment" class="text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2 rounded-lg transition-all font-medium">Appointment</a>
+                <a href="#membership" class="text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2 rounded-lg transition-all font-medium">Membership</a>
+                <a href="#reports" class="text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2 rounded-lg transition-all font-medium">Reports</a>
+                <a href="#emergency" class="text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2 rounded-lg transition-all font-medium">Emergency</a>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openModal('loginModal')" class="text-sm text-slate-600 hover:text-rose-500 font-medium px-3 py-2 rounded-lg hover:bg-rose-50 transition-all hidden sm:block">Login</button>
+                <button onclick="openModal('registerModal')" class="text-sm font-semibold bg-rose-500 hover:bg-rose-600 text-white px-4 py-2 rounded-lg transition-all btn-shine shadow-lg shadow-rose-500/20">Register</button>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-600 hover:text-rose-500 p-2">
+                    <span class="iconify" data-icon="lucide:menu" data-width="22"></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-1">
+            <a href="#services" class="block text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2.5 rounded-lg font-medium" onclick="toggleMobileMenu()">Services</a>
+            <a href="#doctors" class="block text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2.5 rounded-lg font-medium" onclick="toggleMobileMenu()">Doctors</a>
+            <a href="#appointment" class="block text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2.5 rounded-lg font-medium" onclick="toggleMobileMenu()">Appointment</a>
+            <a href="#membership" class="block text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2.5 rounded-lg font-medium" onclick="toggleMobileMenu()">Membership</a>
+            <a href="#reports" class="block text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2.5 rounded-lg font-medium" onclick="toggleMobileMenu()">Reports</a>
+            <a href="#emergency" class="block text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2.5 rounded-lg font-medium" onclick="toggleMobileMenu()">Emergency</a>
+            <div class="pt-2 border-t border-slate-100">
+                <button onclick="openModal('loginModal');toggleMobileMenu()" class="block w-full text-left text-sm text-slate-600 hover:text-rose-500 hover:bg-rose-50 px-3 py-2.5 rounded-lg font-medium">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="gradient-hero relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%221%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"></div>
+        <div class="absolute top-20 right-10 w-72 h-72 bg-rose-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-6 py-20 md:py-32">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="flex flex-wrap items-center gap-3 mb-8 animate-fadeInUp">
+                        <span class="trust-badge text-green-700 text-[11px] font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                            <span class="iconify" data-icon="lucide:shield-check" data-width="13"></span> 100% Trusted
+                        </span>
+                        <span class="help-badge text-rose-700 text-[11px] font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                            <span class="iconify" data-icon="lucide:hand-helping" data-width="13"></span> 24/7 Help
+                        </span>
+                        <span class="bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                            <span class="iconify" data-icon="lucide:badge-check" data-width="13"></span> Certified
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl md:text-5xl lg:text-[56px] font-extrabold leading-[1.08] tracking-tight mb-6 animate-fadeInUp" style="animation-delay:0.1s">
+                        <span class="gradient-text-hero">During Pregnancy,</span><br>
+                        <span class="gradient-text-care">Doctor Will Come Home,</span><br>
+                        <span class="gradient-text-hero">You Stay </span><span class="gradient-text-trust">Safe</span>
+                    </h1>
+
+                    <p class="text-slate-400 text-sm md:text-base font-light leading-relaxed max-w-lg mb-8 animate-fadeInUp" style="animation-delay:0.2s">
+                        No need to visit the hospital again and again. Book a doctor on MotherHelp.in, they will come home for checkup. Emergency call, upload reports — <strong class="text-slate-300">Trust and Help, always with you.</strong>
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-10 animate-fadeInUp" style="animation-delay:0.3s">
+                        <a href="#appointment" class="bg-rose-500 hover:bg-rose-600 text-white font-semibold px-7 py-3.5 rounded-xl transition-all btn-shine flex items-center gap-2 shadow-lg shadow-rose-500/25 text-sm">
+                            <span class="iconify" data-icon="lucide:calendar-plus" data-width="18"></span>
+                            Book a Doctor
+                        </a>
+                        <a href="#emergency" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-7 py-3.5 rounded-xl transition-all flex items-center gap-2 text-sm">
+                            <span class="iconify text-red-400 animate-heartbeat" data-icon="lucide:phone-call" data-width="18"></span>
+                            Emergency Call
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 max-w-md animate-fadeInUp" style="animation-delay:0.4s">
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
+                            <div class="text-xl font-bold text-white">500+</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Happy Mothers</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
+                            <div class="text-xl font-bold text-white">25+</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Expert Doctors</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
+                            <div class="text-xl font-bold text-white">4.9★</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Trust Rating</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex justify-center animate-fadeInUp" style="animation-delay:0.3s">
+                    <div class="relative">
+                        <div class="w-80 h-80 rounded-full bg-gradient-to-br from-rose-500/10 to-pink-500/5 border border-rose-500/20 flex items-center justify-center animate-float">
+                            <img src="https://picsum.photos/seed/mother-care-hero/500/500.jpg" alt="Mother and Child" class="w-64 h-64 rounded-full object-cover shadow-2xl shadow-rose-500/10">
+                        </div>
+                        <div class="absolute -top-2 -right-2 bg-white rounded-xl shadow-lg p-3 animate-float" style="animation-delay:0.5s">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center"><span class="iconify text-green-600" data-icon="lucide:shield-check" data-width="16"></span></div>
+                                <div><div class="text-[10px] font-bold text-slate-900">Trusted</div><div class="text-[9px] text-slate-500">Verified Doctors</div></div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-2 -left-4 bg-white rounded-xl shadow-lg p-3 animate-float" style="animation-delay:1s">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 bg-rose-100 rounded-lg flex items-center justify-center"><span class="iconify text-rose-600" data-icon="lucide:home" data-width="16"></span></div>
+                                <div><div class="text-[10px] font-bold text-slate-900">Home Visit</div><div class="text-[9px] text-slate-500">Checkup at Home</div></div>
+                            </div>
+                        </div>
+                        <div class="absolute top-1/2 -right-10 bg-white rounded-xl shadow-lg p-3 animate-float" style="animation-delay:1.5s">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center"><span class="iconify text-blue-600" data-icon="lucide:heart-pulse" data-width="16"></span></div>
+                                <div><div class="text-[10px] font-bold text-slate-900">24/7</div><div class="text-[9px] text-slate-500">Emergency</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden">
+            <svg viewBox="0 0 1440 80" fill="none"><path d="M0 80V30C240 60 480 0 720 30C960 60 1200 0 1440 30V80H0Z" fill="#f8fafc"/></svg>
+        </div>
+    </section>
+
+    <!-- TRUST SECTION -->
+    <section class="py-16 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="trust-badge rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center flex-shrink-0"><span class="iconify text-green-600" data-icon="lucide:shield-check" data-width="24"></span></div>
+                    <div>
+                        <h3 class="font-bold text-green-900 text-sm mb-1">Complete Trust</h3>
+                        <p class="text-xs text-green-700/70 font-light leading-relaxed">All doctors are verified and certified. No compromise — your safety and your baby's safety comes first.</p>
+                    </div>
+                </div>
+                <div class="help-badge rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-12 h-12 bg-rose-500/10 rounded-xl flex items-center justify-center flex-shrink-0"><span class="iconify text-rose-600" data-icon="lucide:hand-helping" data-width="24"></span></div>
+                    <div>
+                        <h3 class="font-bold text-rose-900 text-sm mb-1">Help Anytime</h3>
+                        <p class="text-xs text-rose-700/70 font-light leading-relaxed">Day or night, any problem — emergency call, chat, or video call. We are always available for you.</p>
+                    </div>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-6 flex items-start gap-4">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center flex-shrink-0"><span class="iconify text-blue-600" data-icon="lucide:stethoscope" data-width="24"></span></div>
+                    <div>
+                        <h3 class="font-bold text-blue-900 text-sm mb-1">Hospital Grade Care</h3>
+                        <p class="text-xs text-blue-700/70 font-light leading-relaxed">Hospital quality care at home. Doctors bring ultrasound machines, BP monitors — everything needed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-20 md:py-28 px-4 md:px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 bg-rose-50 text-rose-600 text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+                    <span class="iconify" data-icon="lucide:heart-pulse" data-width="14"></span> Our Services
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">What Do We Offer?</h2>
+                <p class="text-slate-500 mt-3 max-w-lg mx-auto text-sm font-light">Hospital level care at home — without any stress</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="hospital-card p-7 group">
+                    <div class="w-12 h-12 bg-rose-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-rose-100 transition-colors"><span class="iconify text-rose-500" data-icon="lucide:home" data-width="22"></span></div>
+                    <h3 class="font-bold text-base mb-2 text-slate-900">Home Checkup</h3>
+                    <p class="text-sm text-slate-500 font-light leading-relaxed">Doctor will come to your home. Ultrasound, BP check, weight monitoring — everything at home.</p>
+                    <div class="mt-4 flex items-center gap-1 text-xs text-rose-500 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Learn More <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span></div>
+                </div>
+                <div class="hospital-card p-7 group">
+                    <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-red-100 transition-colors"><span class="iconify text-red-500" data-icon="lucide:phone-call" data-width="22"></span></div>
+                    <h3 class="font-bold text-base mb-2 text-slate-900">Emergency Call</h3>
+                    <p class="text-sm text-slate-500 font-light leading-relaxed">Any problem at night? Just one call. Response within 5 minutes and doctor will be sent.</p>
+                    <div class="mt-4 flex items-center gap-1 text-xs text-rose-500 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Learn More <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span></div>
+                </div>
+                <div class="hospital-card p-7 group">
+                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-100 transition-colors"><span class="iconify text-blue-500" data-icon="lucide:upload-cloud" data-width="22"></span></div>
+                    <h3 class="font-bold text-base mb-2 text-slate-900">Report Upload</h3>
+                    <p class="text-sm text-slate-500 font-light leading-relaxed">Upload lab reports, ultrasound images. Doctor will review online and provide guidance.</p>
+                    <div class="mt-4 flex items-center gap-1 text-xs text-rose-500 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Learn More <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span></div>
+                </div>
+                <div class="hospital-card p-7 group">
+                    <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-purple-100 transition-colors"><span class="iconify text-purple-500" data-icon="lucide:calendar-check" data-width="22"></span></div>
+                    <h3 class="font-bold text-base mb-2 text-slate-900">Online Appointment</h3>
+                    <p class="text-sm text-slate-500 font-light leading-relaxed">Select doctor, choose time — appointment fixed instantly. No waiting on phone calls.</p>
+                    <div class="mt-4 flex items-center gap-1 text-xs text-rose-500 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Learn More <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span></div>
+                </div>
+                <div class="hospital-card p-7 group">
+                    <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-amber-100 transition-colors"><span class="iconify text-amber-500" data-icon="lucide:crown" data-width="22"></span></div>
+                    <h3 class="font-bold text-base mb-2 text-slate-900">Membership Plans</h3>
+                    <p class="text-sm text-slate-500 font-light leading-relaxed">1, 3, 6, or 9 month plans. Savings on every visit, priority booking, free reports.</p>
+                    <div class="mt-4 flex items-center gap-1 text-xs text-rose-500 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Learn More <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span></div>
+                </div>
+                <div class="hospital-card p-7 group">
+                    <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center mb-5 group-hover:bg-green-100 transition-colors"><span class="iconify text-green-500" data-icon="lucide:video" data-width="22"></span></div>
+                    <h3 class="font-bold text-base mb-2 text-slate-900">Video Consultation</h3>
+                    <p class="text-sm text-slate-500 font-light leading-relaxed">Talk to doctor via video call from home. Ask questions, get guidance — no travel needed.</p>
+                    <div class="mt-4 flex items-center gap-1 text-xs text-rose-500 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Learn More <span class="iconify" data-icon="lucide:arrow-right" data-width="14"></span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section id="doctors" class="py-20 md:py-28 px-4 md:px-6 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 bg-green-50 text-green-600 text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+                    <span class="iconify" data-icon="lucide:badge-check" data-width="14"></span> Verified Doctors
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Our Expert Doctors</h2>
+                <p class="text-slate-500 mt-3 max-w-lg mx-auto text-sm font-light">All doctors are experienced — specially trained for home checkups</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="hospital-card overflow-hidden group">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/dr-priya-sharma-obs/400/350.jpg" alt="Dr. Priya Sharma" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 trust-badge text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><span class="iconify" data-icon="lucide:shield-check" data-width="11"></span> Verified</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-sm">Dr. Priya Sharma</h3>
+                        <p class="text-xs text-rose-500 font-medium mt-0.5">Gynecologist & Obstetrician</p>
+                        <p class="text-[11px] text-slate-400 mt-1.5">MBBS, MS · 15+ yrs exp</p>
+                        <div class="flex items-center gap-1.5 mt-2"><span class="text-amber-400 text-xs">★★★★★</span><span class="text-[10px] text-slate-400">4.9 (120)</span></div>
+                        <button onclick="selectDoctor('Dr. Priya Sharma - Gynecologist & Obstetrician')" class="w-full mt-4 text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white py-2.5 rounded-lg transition-all">Book Appointment</button>
+                    </div>
+                </div>
+                <div class="hospital-card overflow-hidden group">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/dr-rajesh-gupta-gyn/400/350.jpg" alt="Dr. Rajesh Gupta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 trust-badge text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><span class="iconify" data-icon="lucide:shield-check" data-width="11"></span> Verified</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-sm">Dr. Rajesh Gupta</h3>
+                        <p class="text-xs text-rose-500 font-medium mt-0.5">Senior Gynecologist</p>
+                        <p class="text-[11px] text-slate-400 mt-1.5">MBBS, DGO · 20+ yrs exp</p>
+                        <div class="flex items-center gap-1.5 mt-2"><span class="text-amber-400 text-xs">★★★★★</span><span class="text-[10px] text-slate-400">4.8 (98)</span></div>
+                        <button onclick="selectDoctor('Dr. Rajesh Gupta - Senior Gynecologist')" class="w-full mt-4 text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white py-2.5 rounded-lg transition-all">Book Appointment</button>
+                    </div>
+                </div>
+                <div class="hospital-card overflow-hidden group">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/dr-anita-verma-fetal/400/350.jpg" alt="Dr. Anita Verma" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 trust-badge text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><span class="iconify" data-icon="lucide:shield-check" data-width="11"></span> Verified</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-sm">Dr. Anita Verma</h3>
+                        <p class="text-xs text-rose-500 font-medium mt-0.5">Fetal Medicine Expert</p>
+                        <p class="text-[11px] text-slate-400 mt-1.5">MBBS, DNB · 12+ yrs exp</p>
+                        <div class="flex items-center gap-1.5 mt-2"><span class="text-amber-400 text-xs">★★★★★</span><span class="text-[10px] text-slate-400">4.9 (85)</span></div>
+                        <button onclick="selectDoctor('Dr. Anita Verma - Fetal Medicine Expert')" class="w-full mt-4 text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white py-2.5 rounded-lg transition-all">Book Appointment</button>
+                    </div>
+                </div>
+                <div class="hospital-card overflow-hidden group">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/dr-meena-patel-lap/400/350.jpg" alt="Dr. Meena Patel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 trust-badge text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><span class="iconify" data-icon="lucide:shield-check" data-width="11"></span> Verified</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-sm">Dr. Meena Patel</h3>
+                        <p class="text-xs text-rose-500 font-medium mt-0.5">Laparoscopic Surgeon</p>
+                        <p class="text-[11px] text-slate-400 mt-1.5">MBBS, MS · 10+ yrs exp</p>
+                        <div class="flex items-center gap-1.5 mt-2"><span class="text-amber-400 text-xs">★★★★☆</span><span class="text-[10px] text-slate-400">4.7 (72)</span></div>
+                        <button onclick="selectDoctor('Dr. Meena Patel - Laparoscopic Surgeon')" class="w-full mt-4 text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white py-2.5 rounded-lg transition-all">Book Appointment</button>
+                    </div>
+                </div>
+                <div class="hospital-card overflow-hidden group">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/dr-suresh-ultrasound/400/350.jpg" alt="Dr. Suresh Kumar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 trust-badge text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><span class="iconify" data-icon="lucide:shield-check" data-width="11"></span> Verified</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-sm">Dr. Suresh Kumar</h3>
+                        <p class="text-xs text-rose-500 font-medium mt-0.5">Ultrasound Specialist</p>
+                        <p class="text-[11px] text-slate-400 mt-1.5">MBBS, MD · 18+ yrs exp</p>
+                        <div class="flex items-center gap-1.5 mt-2"><span class="text-amber-400 text-xs">★★★★★</span><span class="text-[10px] text-slate-400">4.9 (110)</span></div>
+                        <button onclick="selectDoctor('Dr. Suresh Kumar - Ultrasound Specialist')" class="w-full mt-4 text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white py-2.5 rounded-lg transition-all">Book Appointment</button>
+                    </div>
+                </div>
+                <div class="hospital-card overflow-hidden group">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/dr-kavita-singh-mf/400/350.jpg" alt="Dr. Kavita Singh" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 trust-badge text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><span class="iconify" data-icon="lucide:shield-check" data-width="11"></span> Verified</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-sm">Dr. Kavita Singh</h3>
+                        <p class="text-xs text-rose-500 font-medium mt-0.5">Maternal-Fetal Specialist</p>
+                        <p class="text-[11px] text-slate-400 mt-1.5">MBBS, DM · 14+ yrs exp</p>
+                        <div class="flex items-center gap-1.5 mt-2"><span class="text-amber-400 text-xs">★★★★★</span><span class="text-[10px] text-slate-400">4.8 (90)</span></div>
+                        <button onclick="selectDoctor('Dr. Kavita Singh - Maternal-Fetal Specialist')" class="w-full mt-4 text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white py-2.5 rounded-lg transition-all">Book Appointment</button>
+                    </div>
+                </div>
+                <div class="hospital-card overflow-hidden group">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/dr-neha-joshi-infer/400/350.jpg" alt="Dr. Neha Joshi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 trust-badge text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><span class="iconify" data-icon="lucide:shield-check" data-width="11"></span> Verified</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-sm">Dr. Neha Joshi</h3>
+                        <p class="text-xs text-rose-500 font-medium mt-0.5">Infertility Specialist</p>
+                        <p class="text-[11px] text-slate-400 mt-1.5">MBBS, MS · 8+ yrs exp</p>
+                        <div class="flex items-center gap-1.5 mt-2"><span class="text-amber-400 text-xs">★★★★★</span><span class="text-[10px] text-slate-400">4.8 (65)</span></div>
+                        <button onclick="selectDoctor('Dr. Neha Joshi - Infertility Specialist')" class="w-full mt-4 text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white py-2.5 rounded-lg transition-all">Book Appointment</button>
+                    </div>
+                </div>
+                <div class="hospital-card overflow-hidden group">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/dr-vikram-anesthetist/400/350.jpg" alt="Dr. Vikram Malhotra" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 trust-badge text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><span class="iconify" data-icon="lucide:shield-check" data-width="11"></span> Verified</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-sm">Dr. Vikram Malhotra</h3>
+                        <p class="text-xs text-rose-500 font-medium mt-0.5">Pain Management Expert</p>
+                        <p class="text-[11px] text-slate-400 mt-1.5">MBBS, MD · 16+ yrs exp</p>
+                        <div class="flex items-center gap-1.5 mt-2"><span class="text-amber-400 text-xs">★★★★☆</span><span class="text-[10px] text-slate-400">4.7 (55)</span></div>
+                        <button onclick="selectDoctor('Dr. Vikram Malhotra - Pain Management Expert')" class="w-full mt-4 text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white py-2.5 rounded-lg transition-all">Book Appointment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMERGENCY -->
+    <section id="emergency" class="py-20 px-4 md:px-6 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="relative bg-gradient-to-br from-red-600 via-rose-600 to-pink-600 rounded-3xl p-10 md:p-16 text-center overflow-hidden shadow-2xl shadow-rose-500/20">
+                <div class="absolute top-0 right-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-56 h-56 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+                <div class="relative z-10">
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6 animate-heartbeat relative pulse-ring shadow-lg">
+                        <span class="iconify text-red-600" data-icon="lucide:phone-call" data-width="34"></span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 bg-white/20 text-white text-xs font-bold px-4 py-1.5 rounded-full mb-4">
+                        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                        EMERGENCY - 24/7 AVAILABLE
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">Emergency? Call Now!</h2>
+                    <p class="text-white/80 text-sm font-light max-w-md mx-auto mb-8">Any time, day or night — if you or your baby has any problem, call immediately. Response guaranteed within 5 minutes.</p>
+                    <a href="tel:+919876543210" class="inline-flex items-center gap-3 bg-white hover:bg-slate-50 text-red-600 font-extrabold px-10 py-4 rounded-2xl transition-all text-lg shadow-lg">
+                        <span class="iconify" data-icon="lucide:phone" data-width="22"></span>
+                        +91 98765 43210
+                    </a>
+                    <p class="text-white/60 text-xs mt-4">No holidays · No waiting · Direct doctor connect</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPOINTMENT -->
+    <section id="appointment" class="py-20 md:py-28 px-4 md:px-6 bg-slate-50">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-2 bg-rose-50 text-rose-600 text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+                    <span class="iconify" data-icon="lucide:calendar-plus" data-width="14"></span> Book Appointment
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Fix Your Doctor's Time</h2>
+                <p class="text-slate-500 mt-3 text-sm font-light">Select doctor → Choose date → Doctor will come home!</p>
+            </div>
+            <div class="flex items-center justify-center gap-2 mb-8">
+                <div id="step1" class="w-8 h-8 rounded-full bg-rose-500 text-white text-xs font-bold flex items-center justify-center">1</div>
+                <div class="w-8 h-0.5 bg-slate-300"></div>
+                <div id="step2" class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center">2</div>
+                <div class="w-8 h-0.5 bg-slate-300"></div>
+                <div id="step3" class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center">3</div>
+            </div>
+            <form id="appointmentForm" onsubmit="bookAppointment(event)" class="hospital-card p-8 space-y-5">
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Your Name <span class="text-red-500">*</span></label><input type="text" id="aptName" required placeholder="Enter your name" class="w-full px-4 py-3 text-sm"></div>
+                    <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Phone Number <span class="text-red-500">*</span></label><input type="tel" id="aptPhone" required placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 text-sm"></div>
+                </div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Select Doctor <span class="text-red-500">*</span></label>
+                    <select id="aptDoctor" required class="w-full px-4 py-3 text-sm">
+                        <option value="">-- Choose a Doctor --</option>
+                        <option>Dr. Priya Sharma - Gynecologist & Obstetrician</option>
+                        <option>Dr. Rajesh Gupta - Senior Gynecologist</option>
+                        <option>Dr. Anita Verma - Fetal Medicine Expert</option>
+                        <option>Dr. Meena Patel - Laparoscopic Surgeon</option>
+                        <option>Dr. Suresh Kumar - Ultrasound Specialist</option>
+                        <option>Dr. Kavita Singh - Maternal-Fetal Specialist</option>
+                        <option>Dr. Neha Joshi - Infertility Specialist</option>
+                        <option>Dr. Vikram Malhotra - Pain Management Expert</option>
+                    </select>
+                </div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Visit Type <span class="text-red-500">*</span></label>
+                    <select id="aptType" required class="w-full px-4 py-3 text-sm">
+                        <option value="">-- Visit Type --</option>
+                        <option value="home">Home Checkup (Home Visit)</option>
+                        <option value="clinic">Clinic Visit</option>
+                        <option value="video">Video Consultation</option>
+                    </select>
+                </div>
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Date <span class="text-red-500">*</span></label><input type="date" id="aptDate" required class="w-full px-4 py-3 text-sm"></div>
+                    <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Time <span class="text-red-500">*</span></label>
+                        <select id="aptTime" required class="w-full px-4 py-3 text-sm">
+                            <option value="">-- Select Time --</option>
+                            <option>09:00 AM - 10:00 AM</option>
+                            <option>10:00 AM - 11:00 AM</option>
+                            <option>11:00 AM - 12:00 PM</option>
+                            <option>02:00 PM - 03:00 PM</option>
+                            <option>03:00 PM - 04:00 PM</option>
+                            <option>04:00 PM - 05:00 PM</option>
+                            <option>06:00 PM - 07:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Address (For Home Visit)</label><textarea id="aptAddress" rows="3" placeholder="Enter your full address..." class="w-full px-4 py-3 text-sm resize-none"></textarea></div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Any Specific Problem?</label><input type="text" id="aptNotes" placeholder="If any specific issue, mention here" class="w-full px-4 py-3 text-sm"></div>
+                <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-4 rounded-xl transition-all btn-shine flex items-center justify-center gap-2 text-sm shadow-lg shadow-rose-500/20">
+                    <span class="iconify" data-icon="lucide:calendar-check" data-width="18"></span>
+                    Book Appointment
+                </button>
+                <p class="text-center text-[11px] text-slate-400 flex items-center justify-center gap-1">
+                    <span class="iconify text-green-500" data-icon="lucide:shield-check" data-width="12"></span>
+                    Your data is safe and secure with us
+                </p>
+            </form>
+            <div id="aptSuccess" class="hidden hospital-card p-10 text-center border-green-300 bg-green-50/50">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="iconify text-green-600" data-icon="lucide:check-circle-2" data-width="32"></span></div>
+                <h3 class="text-xl font-extrabold text-green-900 mb-2">Appointment Booked! 🎉</h3>
+                <p class="text-sm text-green-700" id="aptSuccessMsg"></p>
+                <button onclick="resetAppointment()" class="mt-6 text-sm text-rose-500 hover:text-rose-600 font-semibold transition-colors">+ Book Another Appointment</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMBERSHIP -->
+    <section id="membership" class="py-20 md:py-28 px-4 md:px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 bg-amber-50 text-amber-600 text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+                    <span class="iconify" data-icon="lucide:crown" data-width="14"></span> Membership Plans
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Choose Your Plan</h2>
+                <p class="text-slate-500 mt-3 max-w-lg mx-auto text-sm font-light">Longer plans = More savings!</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="hospital-card p-7 flex flex-col">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3">1 Month</div>
+                    <div class="text-3xl font-extrabold text-slate-900">₹2,999</div>
+                    <div class="text-xs text-slate-400 mt-1 mb-6">per month</div>
+                    <ul class="space-y-2.5 mb-8 flex-1">
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> 2 Home Visits</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> 1 Free Ultrasound</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> 5 Report Uploads</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> Chat Support</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-300"><span class="iconify" data-icon="lucide:x" data-width="15"></span> Video Consultation</li>
+                    </ul>
+                    <button onclick="buyPlan('1 Month','₹2,999')" class="w-full py-3 rounded-xl border-2 border-slate-200 hover:border-rose-500 text-sm font-bold text-slate-700 hover:text-rose-600 transition-all">Get Plan</button>
+                </div>
+                <div class="membership-popular hospital-card p-7 flex flex-col relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-rose-500 text-white text-[10px] font-extrabold px-4 py-1 rounded-full">MOST POPULAR</div>
+                    <div class="text-[10px] font-bold text-rose-500 uppercase tracking-wider mb-3">3 Months</div>
+                    <div class="text-3xl font-extrabold text-slate-900">₹7,499</div>
+                    <div class="text-xs text-slate-400 mt-1">₹2,499/mo · <span class="text-green-600 font-semibold">Save 17%</span></div>
+                    <div class="text-xs text-slate-400 mb-6">total for 3 months</div>
+                    <ul class="space-y-2.5 mb-8 flex-1">
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> 6 Home Visits</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> 3 Free Ultrasounds</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> Unlimited Reports</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> Chat + Video Call</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> Priority Booking</li>
+                    </ul>
+                    <button onclick="buyPlan('3 Months','₹7,499')" class="w-full py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-sm font-bold text-white transition-all btn-shine shadow-lg shadow-rose-500/20">Get Plan</button>
+                </div>
+                <div class="hospital-card p-7 flex flex-col">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3">6 Months</div>
+                    <div class="text-3xl font-extrabold text-slate-900">₹13,499</div>
+                    <div class="text-xs text-slate-400 mt-1">₹2,249/mo · <span class="text-green-600 font-semibold">Save 25%</span></div>
+                    <div class="text-xs text-slate-400 mb-6">total for 6 months</div>
+                    <ul class="space-y-2.5 mb-8 flex-1">
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> 12 Home Visits</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> 6 Free Ultrasounds</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> Unlimited Reports</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> Video + Chat</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> Personal Diet Plan</li>
+                    </ul>
+                    <button onclick="buyPlan('6 Months','₹13,499')" class="w-full py-3 rounded-xl border-2 border-slate-200 hover:border-rose-500 text-sm font-bold text-slate-700 hover:text-rose-600 transition-all">Get Plan</button>
+                </div>
+                <div class="hospital-card p-7 flex flex-col relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] font-extrabold px-4 py-1 rounded-full">FULL PREGNANCY</div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3">9 Months</div>
+                    <div class="text-3xl font-extrabold text-slate-900">₹17,999</div>
+                    <div class="text-xs text-slate-400 mt-1">₹1,999/mo · <span class="text-green-600 font-semibold">Save 33%</span></div>
+                    <div class="text-xs text-slate-400 mb-6">total for 9 months</div>
+                    <ul class="space-y-2.5 mb-8 flex-1">
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> 18 Home Visits</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> 9 Free Ultrasounds</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> Unlimited Everything</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> VIP Priority</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> Diet + Yoga Plan</li>
+                        <li class="flex items-center gap-2 text-xs text-slate-600"><span class="iconify text-green-500" data-icon="lucide:check" data-width="15"></span> Delivery Coordination</li>
+                    </ul>
+                    <button onclick="buyPlan('9 Months','₹17,999')" class="w-full py-3 rounded-xl border-2 border-slate-200 hover:border-rose-500 text-sm font-bold text-slate-700 hover:text-rose-600 transition-all">Get Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="py-20 md:py-28 px-4 md:px-6 bg-slate-50">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-600 text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+                    <span class="iconify" data-icon="lucide:upload-cloud" data-width="14"></span> Upload Reports
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Upload Your Reports</h2>
+                <p class="text-slate-500 mt-3 text-sm font-light">Upload and doctor will review — no clinic visit needed</p>
+            </div>
+            <div class="hospital-card p-8">
+                <div id="uploadArea" class="border-2 border-dashed border-slate-300 hover:border-rose-400 rounded-2xl p-12 text-center transition-colors cursor-pointer bg-slate-50/50" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault();this.classList.add('border-rose-400','bg-rose-50/50')" ondragleave="this.classList.remove('border-rose-400','bg-rose-50/50')" ondrop="handleDrop(event)">
+                    <input type="file" id="fileInput" class="hidden" multiple accept="image/*,.pdf,.doc,.docx" onchange="handleFiles(this.files)">
+                    <div class="w-16 h-16 bg-rose-50 rounded-2xl flex items-center justify-center mx-auto mb-4"><span class="iconify text-rose-400" data-icon="lucide:upload-cloud" data-width="28"></span></div>
+                    <p class="text-sm text-slate-700 font-semibold mb-1">Drop files here or click to upload</p>
+                    <p class="text-xs text-slate-400">PNG, JPG, PDF, DOC — Max 10MB per file</p>
+                </div>
+                <div id="fileList" class="mt-5 space-y-2.5 hidden"></div>
+                <div class="mt-5 grid md:grid-cols-2 gap-4">
+                    <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Name <span class="text-red-500">*</span></label><input type="text" id="reportName" placeholder="Your name" class="w-full px-4 py-3 text-sm"></div>
+                    <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Phone <span class="text-red-500">*</span></label><input type="tel" id="reportPhone" placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 text-sm"></div>
+                </div>
+                <div class="mt-4"><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Report Type</label>
+                    <select id="reportType" class="w-full px-4 py-3 text-sm"><option>Ultrasound Report</option><option>Blood Test</option><option>Urine Test</option><option>Sugar Level</option><option>BP Report</option><option>Other</option></select>
+                </div>
+                <div class="mt-4"><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Notes</label><textarea id="reportNote" rows="2" placeholder="Anything to tell the doctor..." class="w-full px-4 py-3 text-sm resize-none"></textarea></div>
+                <button onclick="submitReport()" class="w-full mt-6 bg-rose-500 hover:bg-rose-600 text-white font-bold py-4 rounded-xl transition-all btn-shine flex items-center justify-center gap-2 text-sm shadow-lg shadow-rose-500/20">
+                    <span class="iconify" data-icon="lucide:send" data-width="16"></span> Submit Report
+                </button>
+            </div>
+            <div id="reportSuccess" class="hidden hospital-card p-10 text-center mt-5 border-green-300 bg-green-50/50">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="iconify text-green-600" data-icon="lucide:check-circle-2" data-width="32"></span></div>
+                <h3 class="text-xl font-extrabold text-green-900 mb-2">Report Submitted! ✅</h3>
+                <p class="text-sm text-green-700">Doctor will review and give feedback within 24 hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-20 md:py-28 px-4 md:px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 bg-amber-50 text-amber-600 text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+                    <span class="iconify" data-icon="lucide:star" data-width="14"></span> Reviews
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">What Mothers Say?</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="hospital-card p-7">
+                    <div class="flex items-center gap-1 mb-3"><span class="text-amber-400">★★★★★</span></div>
+                    <p class="text-sm text-slate-600 font-light leading-relaxed mb-5">"Suddenly got pain at night. Called MotherHelp and doctor arrived in 20 minutes. They truly earned my trust!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 font-bold text-xs">SK</div>
+                        <div><div class="text-sm font-bold text-slate-900">Sunita Kumari</div><div class="text-[11px] text-slate-400">Delhi · Verified User</div></div>
+                    </div>
+                </div>
+                <div class="hospital-card p-7">
+                    <div class="flex items-center gap-1 mb-3"><span class="text-amber-400">★★★★★</span></div>
+                    <p class="text-sm text-slate-600 font-light leading-relaxed mb-5">"Ultrasound at home, husband didn't need to take leave from office. Took 9-month plan — best decision of my life!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 font-bold text-xs">PA</div>
+                        <div><div class="text-sm font-bold text-slate-900">Pooja Agarwal</div><div class="text-[11px] text-slate-400">Jaipur · Verified User</div></div>
+                    </div>
+                </div>
+                <div class="hospital-card p-7">
+                    <div class="flex items-center gap-1 mb-3"><span class="text-amber-400">★★★★★</span></div>
+                    <p class="text-sm text-slate-600 font-light leading-relaxed mb-5">"Uploaded report, talked to doctor on video call. Got to know everything is normal. Zero hospital tension!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 font-bold text-xs">RD</div>
+                        <div><div class="text-sm font-bold text-slate-900">Rekha Devi</div><div class="text-[11px] text-slate-400">Lucknow · Verified User</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="py-20 px-4 md:px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">How It Works?</h2>
+            </div>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500 text-white flex items-center justify-center mx-auto mb-4 text-lg font-extrabold shadow-lg shadow-rose-500/20">1</div>
+                    <h3 class="font-bold text-sm mb-1">Register</h3>
+                    <p class="text-xs text-slate-500 font-light">Create account in 2 minutes</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500 text-white flex items-center justify-center mx-auto mb-4 text-lg font-extrabold shadow-lg shadow-rose-500/20">2</div>
+                    <h3 class="font-bold text-sm mb-1">Choose Doctor</h3>
+                    <p class="text-xs text-slate-500 font-light">Select your preferred doctor</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500 text-white flex items-center justify-center mx-auto mb-4 text-lg font-extrabold shadow-lg shadow-rose-500/20">3</div>
+                    <h3 class="font-bold text-sm mb-1">Doctor Comes Home</h3>
+                    <p class="text-xs text-slate-500 font-light">Doctor arrives at chosen time</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-green-500 text-white flex items-center justify-center mx-auto mb-4 text-lg font-extrabold shadow-lg shadow-green-500/20">✓</div>
+                    <h3 class="font-bold text-sm mb-1">Safe & Happy!</h3>
+                    <p class="text-xs text-slate-500 font-light">Enjoy stress-free pregnancy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-white pt-16 pb-8 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <svg class="logo-mother-child" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2"/><circle cx="20" cy="17" r="5" fill="#F43F5E"/><path d="M15 15 Q14 10 20 9 Q26 8 25 15" fill="#fff"/><path d="M14 22 Q14 34 20 35 Q26 34 26 22 Z" fill="#F43F5E" opacity="0.8"/><path d="M14 24 Q10 28 13 30" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M26 24 Q30 27 28 30" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="29" cy="26" r="4" fill="#FBBF24"/><path d="M24 8 C24 6,26 5,26.5 7 C27 5,29 6,29 8 C29 10,26.5 11.5,26.5 11.5 C26.5 11.5,24 10,24 8Z" fill="#EF4444"/><text x="34" y="42" font-size="6" font-weight="700" fill="#F43F5E" font-family="Inter">.in</text></svg>
+                        <div><span class="text-base font-bold">Mother<span class="text-rose-400">Help</span></span><div class="text-[8px] text-slate-500 tracking-widest uppercase">Trust · Help · Care</div></div>
+                    </div>
+                    <p class="text-xs text-slate-400 font-light leading-relaxed mb-4">Pregnancy care at home. Doctors come to you, upload reports, emergency calls. Trust and Help, always with you.</p>
+                    <div class="flex items-center gap-2">
+                        <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-500 flex items-center justify-center transition-colors"><span class="iconify text-slate-400" data-icon="lucide:facebook" data-width="14"></span></a>
+                        <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-500 flex items-center justify-center transition-colors"><span class="iconify text-slate-400" data-icon="lucide:instagram" data-width="14"></span></a>
+                        <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-500 flex items-center justify-center transition-colors"><span class="iconify text-slate-400" data-icon="lucide:twitter" data-width="14"></span></a>
+                        <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-500 flex items-center justify-center transition-colors"><span class="iconify text-slate-400" data-icon="lucide:youtube" data-width="14"></span></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#services" class="text-sm text-slate-400 hover:text-rose-400 transition-colors">Services</a></li>
+                        <li><a href="#doctors" class="text-sm text-slate-400 hover:text-rose-400 transition-colors">Doctors</a></li>
+                        <li><a href="#appointment" class="text-sm text-slate-400 hover:text-rose-400 transition-colors">Book Appointment</a></li>
+                        <li><a href="#membership" class="text-sm text-slate-400 hover:text-rose-400 transition-colors">Membership</a></li>
+                        <li><a href="#reports" class="text-sm text-slate-400 hover:text-rose-400 transition-colors">Upload Reports</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Contact & Help</h4>
+                    <ul class="space-y-2.5">
+                        <li class="flex items-center gap-2 text-sm text-slate-400"><span class="iconify text-rose-400" data-icon="lucide:phone" data-width="14"></span> +91 98765 43210</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-400"><span class="iconify text-rose-400" data-icon="lucide:mail" data-width="14"></span> ytyashuv@gmail.com</li>
+                        <li class="flex items-start gap-2 text-sm text-slate-400"><span class="iconify text-rose-400 mt-0.5" data-icon="lucide:map-pin" data-width="14"></span> India</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-400"><span class="iconify text-green-400" data-icon="lucide:clock" data-width="14"></span> 24/7 Available</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Owner & Founder</h4>
+                    <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-4">
+                        <div class="w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400 font-extrabold text-lg mb-3">YS</div>
+                        <h5 class="font-bold text-sm text-white">Yuvraj Singh Rao</h5>
+                        <p class="text-[11px] text-slate-400 mt-1">Founder & Owner</p>
+                        <a href="mailto:ytyashuv@gmail.com" class="text-[11px] text-rose-400 hover:text-rose-300 transition-colors mt-2 inline-flex items-center gap-1">
+                            <span class="iconify" data-icon="lucide:mail" data-width="11"></span> ytyashuv@gmail.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-[11px] text-slate-500">© 2025 MotherHelp.in — All rights reserved. Founded by Yuvraj Singh Rao.</p>
+                <div class="flex items-center gap-5">
+                    <a href="#" class="text-[11px] text-slate-500 hover:text-slate-300 transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-[11px] text-slate-500 hover:text-slate-300 transition-colors">Terms</a>
+                    <a href="#" class="text-[11px] text-slate-500 hover:text-slate-300 transition-colors">Refund</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('loginModal')"></div>
+        <div class="relative bg-white border border-slate-200 rounded-2xl p-8 w-full max-w-md animate-fadeInUp shadow-2xl">
+            <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors"><span class="iconify" data-icon="lucide:x" data-width="20"></span></button>
+            <div class="text-center mb-7">
+                <div class="w-14 h-14 bg-rose-50 rounded-2xl flex items-center justify-center mx-auto mb-4"><span class="iconify text-rose-500" data-icon="lucide:log-in" data-width="24"></span></div>
+                <h3 class="text-xl font-extrabold text-slate-900">Welcome Back!</h3>
+                <p class="text-xs text-slate-400 mt-1">Login to your account</p>
+            </div>
+            <form onsubmit="loginUser(event)" class="space-y-4">
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Email <span class="text-red-500">*</span></label><input type="email" id="loginEmail" required placeholder="your@email.com" class="w-full px-4 py-3 text-sm"></div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Password <span class="text-red-500">*</span></label><div class="relative"><input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-4 py-3 text-sm pr-10"><button type="button" onclick="togglePassword('loginPassword',this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"><span class="iconify" data-icon="lucide:eye" data-width="16"></span></button></div></div>
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded accent-rose-500"><span class="text-xs text-slate-500">Remember me</span></label>
+                    <a href="#" class="text-xs text-rose-500 hover:text-rose-600 font-semibold transition-colors">Forgot Password?</a>
+                </div>
+                <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl transition-all btn-shine shadow-lg shadow-rose-500/20 text-sm">Login</button>
+            </form>
+            <p class="text-center text-xs text-slate-400 mt-5">Don't have an account? <button onclick="closeModal('loginModal');openModal('registerModal')" class="text-rose-500 font-bold hover:text-rose-600">Register</button></p>
+        </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div id="registerModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('registerModal')"></div>
+        <div class="relative bg-white border border-slate-200 rounded-2xl p-8 w-full max-w-md animate-fadeInUp shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('registerModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors"><span class="iconify" data-icon="lucide:x" data-width="20"></span></button>
+            <div class="text-center mb-7">
+                <div class="w-14 h-14 bg-rose-50 rounded-2xl flex items-center justify-center mx-auto mb-4"><span class="iconify text-rose-500" data-icon="lucide:user-plus" data-width="24"></span></div>
+                <h3 class="text-xl font-extrabold text-slate-900">Create Account</h3>
+                <p class="text-xs text-slate-400 mt-1">Register on MotherHelp.in</p>
+            </div>
+            <form onsubmit="registerUser(event)" class="space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">First Name <span class="text-red-500">*</span></label><input type="text" id="regName" required placeholder="First name" class="w-full px-4 py-3 text-sm"></div>
+                    <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Last Name <span class="text-red-500">*</span></label><input type="text" id="regSurname" required placeholder="Last name" class="w-full px-4 py-3 text-sm"></div>
+                </div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Email <span class="text-red-500">*</span></label><input type="email" id="regEmail" required placeholder="your@email.com" class="w-full px-4 py-3 text-sm"></div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Phone <span class="text-red-500">*</span></label><input type="tel" id="regPhone" required placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 text-sm"></div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Password <span class="text-red-500">*</span></label><div class="relative"><input type="password" id="regPassword" required placeholder="Min 6 characters" minlength="6" class="w-full px-4 py-3 text-sm pr-10"><button type="button" onclick="togglePassword('regPassword',this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"><span class="iconify" data-icon="lucide:eye" data-width="16"></span></button></div></div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Confirm Password <span class="text-red-500">*</span></label><input type="password" id="regConfirmPassword" required placeholder="Re-enter password" class="w-full px-4 py-3 text-sm"></div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Pregnancy Month</label><select id="regMonth" class="w-full px-4 py-3 text-sm"><option value="">-- Select --</option><option>1st Month</option><option>2nd Month</option><option>3rd Month</option><option>4th Month</option><option>5th Month</option><option>6th Month</option><option>7th Month</option><option>8th Month</option><option>9th Month</option><option>Not Applicable</option></select></div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Address</label><textarea id="regAddress" rows="2" placeholder="Your address" class="w-full px-4 py-3 text-sm resize-none"></textarea></div>
+                <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" required class="w-4 h-4 rounded accent-rose-500 mt-0.5"><span class="text-[11px] text-slate-500">I agree to the <a href="#" class="text-rose-500 font-semibold">Terms of Service</a> and <a href="#" class="text-rose-500 font-semibold">Privacy Policy</a></span></label>
+                <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl transition-all btn-shine shadow-lg shadow-rose-500/20 text-sm">Register</button>
+            </form>
+            <p class="text-center text-xs text-slate-400 mt-5">Already registered? <button onclick="closeModal('registerModal');openModal('loginModal')" class="text-rose-500 font-bold hover:text-rose-600">Login</button></p>
+        </div>
+    </div>
+
+    <!-- MEMBERSHIP MODAL -->
+    <div id="membershipModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('membershipModal')"></div>
+        <div class="relative bg-white border border-slate-200 rounded-2xl p-8 w-full max-w-md animate-fadeInUp shadow-2xl">
+            <button onclick="closeModal('membershipModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors"><span class="iconify" data-icon="lucide:x" data-width="20"></span></button>
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto mb-4"><span class="iconify text-amber-500" data-icon="lucide:crown" data-width="24"></span></div>
+                <h3 class="text-xl font-extrabold text-slate-900">Activate Membership</h3>
+                <p class="text-xs text-slate-400 mt-1" id="planDetail">Plan: --</p>
+            </div>
+            <form onsubmit="confirmPlan(event)" class="space-y-4">
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Name <span class="text-red-500">*</span></label><input type="text" id="planName" required placeholder="Your name" class="w-full px-4 py-3 text-sm"></div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Phone <span class="text-red-500">*</span></label><input type="tel" id="planPhone" required placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 text-sm"></div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Email <span class="text-red-500">*</span></label><input type="email" id="planEmail" required placeholder="your@email.com" class="w-full px-4 py-3 text-sm"></div>
+                <div><label class="text-xs font-semibold text-slate-600 mb-1.5 block">Payment Method</label><select class="w-full px-4 py-3 text-sm"><option>UPI (GPay / PhonePe / Paytm)</option><option>Net Banking</option><option>Cash on Home Visit</option><option>Credit/Debit Card</option></select></div>
+                <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-xl transition-all btn-shine shadow-lg shadow-rose-500/20 text-sm flex items-center justify-center gap-2"><span class="iconify" data-icon="lucide:check-circle-2" data-width="16"></span> Confirm Membership</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function showToast(msg,type='success'){const t=document.getElementById('toast'),m=document.getElementById('toastMsg');m.textContent=msg;const i=t.querySelector('.iconify');i.setAttribute('data-icon',type==='error'?'lucide:alert-circle':'lucide:check-circle-2');i.className='iconify '+(type==='error'?'text-red-500':'text-green-500');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
+        function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('hidden')}
+        function openModal(id){const m=document.getElementById(id);m.classList.remove('hidden');m.classList.add('flex');document.body.style.overflow='hidden'}
+        function closeModal(id){const m=document.getElementById(id);m.classList.add('hidden');m.classList.remove('flex');document.body.style.overflow=''}
+        function togglePassword(id,btn){const i=document.getElementById(id);if(i.type==='password'){i.type='text';btn.querySelector('.iconify').setAttribute('data-icon','lucide:eye-off')}else{i.type='password';btn.querySelector('.iconify').setAttribute('data-icon','lucide:eye')}}
+
+        function registerUser(e){e.preventDefault();const pw=document.getElementById('regPassword').value,cpw=document.getElementById('regConfirmPassword').value;if(pw!==cpw){showToast('Passwords do not match!','error');return}const name=document.getElementById('regName').value,email=document.getElementById('regEmail').value;const users=JSON.parse(localStorage.getItem('mh_users')||'[]');if(users.find(u=>u.email===email)){showToast('This email is already registered!','error');return}users.push({name,email,phone:document.getElementById('regPhone').value,password:pw,surname:document.getElementById('regSurname').value,month:document.getElementById('regMonth').value,address:document.getElementById('regAddress').value});localStorage.setItem('mh_users',JSON.stringify(users));closeModal('registerModal');showToast('Registration successful! Welcome '+name+'! 🎉');e.target.reset()}
+
+        function loginUser(e){e.preventDefault();const email=document.getElementById('loginEmail').value,pw=document.getElementById('loginPassword').value;const users=JSON.parse(localStorage.getItem('mh_users')||'[]');const user=users.find(u=>u.email===email&&u.password===pw);if(user){localStorage.setItem('mh_current',JSON.stringify(user));closeModal('loginModal');showToast('Welcome back, '+user.name+'! 👋');e.target.reset();setTimeout(()=>location.reload(),800)}else{showToast('Incorrect email or password!','error')}}
+
+        function selectDoctor(name){document.getElementById('aptDoctor').value=name;document.getElementById('appointment').scrollIntoView({behavior:'smooth'});setTimeout(()=>showToast('Doctor selected! Now choose a date.'),500)}
+
+        function bookAppointment(e){e.preventDefault();const name=document.getElementById('aptName').value,doctor=document.getElementById('aptDoctor').value,date=document.getElementById('aptDate').value,time=document.getElementById('aptTime').value,type=document.getElementById('aptType').value;const tl=type==='home'?'Home Visit':type==='clinic'?'Clinic Visit':'Video Call';document.getElementById('aptSuccessMsg').textContent=name+', your appointment is fixed for '+date+' at '+time+' ('+tl+') with '+doctor+'. Doctor will arrive on time!';document.getElementById('appointmentForm').classList.add('hidden');document.getElementById('aptSuccess').classList.remove('hidden');document.getElementById('step1').className='w-8 h-8 rounded-full bg-green-500 text-white text-xs font-bold flex items-center justify-center';document.getElementById('step2').className='w-8 h-8 rounded-full bg-green-500 text-white text-xs font-bold flex items-center justify-center';document.getElementById('step3').className='w-8 h-8 rounded-full bg-green-500 text-white text-xs font-bold flex items-center justify-center';showToast('Appointment booked successfully! 🎉')}
+        function resetAppointment(){document.getElementById('appointmentForm').classList.remove('hidden');document.getElementById('aptSuccess').classList.add('hidden');document.getElementById('appointmentForm').reset();document.getElementById('step1').className='w-8 h-8 rounded-full bg-rose-500 text-white text-xs font-bold flex items-center justify-center';document.getElementById('step2').className='w-8 h-8 rounded-full bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center';document.getElementById('step3').className='w-8 h-8 rounded-full bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center'}
+
+        let uploadedFiles=[];
+        function handleDrop(e){e.preventDefault();e.currentTarget.classList.remove('border-rose-400','bg-rose-50/50');handleFiles(e.dataTransfer.files)}
+        function handleFiles(files){for(let f of files){if(f.size>10*1024*1024){showToast(f.name+' is larger than 10MB!','error');continue}uploadedFiles.push(f)}renderFileList()}
+        function renderFileList(){const l=document.getElementById('fileList');if(!uploadedFiles.length){l.classList.add('hidden');return}l.classList.remove('hidden');l.innerHTML=uploadedFiles.map((f,i)=>'<div class="flex items-center justify-between bg-slate-50 rounded-xl px-4 py-3 border border-slate-200"><div class="flex items-center gap-3"><span class="iconify text-rose-400" data-icon="'+(f.type.includes('image')?'lucide:image':f.type.includes('pdf')?'lucide:file-text':'lucide:file')+'" data-width="18"></span><div><div class="text-sm text-slate-700 font-medium">'+f.name+'</div><div class="text-[10px] text-slate-400">'+(f.size/1024).toFixed(1)+' KB</div></div></div><button onclick="removeFile('+i+')" class="text-slate-400 hover:text-red-500 transition-colors"><span class="iconify" data-icon="lucide:trash-2" data-width="15"></span></button></div>').join('')}
+        function removeFile(i){uploadedFiles.splice(i,1);renderFileList()}
+        function submitReport(){if(!uploadedFiles.length){showToast('Please upload files first!','error');return}if(!document.getElementById('reportName').value||!document.getElementById('reportPhone').value){showToast('Name and Phone are required!','error');return}document.getElementById('reportSuccess').classList.remove('hidden');uploadedFiles=[];renderFileList();document.getElementById('reportName').value='';document.getElementById('reportPhone').value='';document.getElementById('reportNote').value='';showToast('Report submitted successfully! ✅');setTimeout(()=>document.getElementById('reportSuccess').classList.add('hidden'),5000)}
+
+        function buyPlan(plan,price){document.getElementById('planDetail').textContent='Plan: '+plan+' — '+price;openModal('membershipModal')}
+        function confirmPlan(e){e.preventDefault();const name=document.getElementById('planName').value;closeModal('membershipModal');showToast(name+', your membership is activated! 🎉');e.target.reset()}
+
+        document.addEventListener('DOMContentLoaded',()=>{const d=document.getElementById('aptDate');d.setAttribute('min',new Date().toISOString().split('T')[0])});
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})});
+        window.addEventListener('load',()=>{const c=JSON.parse(localStorage.getItem('mh_current')||'null');if(c){const n=document.querySelector('nav .flex.items-center.gap-2:last-child');n.innerHTML='<span class="text-xs text-slate-500 hidden sm:inline">Hello, <strong class="text-slate-700">'+c.name+'</strong></span><button onclick="logoutUser()" class="text-xs text-slate-600 hover:text-rose-500 font-semibold px-3 py-2 rounded-lg border border-slate-200 hover:border-rose-300 transition-all">Logout</button>'}});
+        function logoutUser(){localStorage.removeItem('mh_current');showToast('Logged out successfully! 👋');setTimeout(()=>location.reload(),800)}
+    </script>
+</body>
+</html>
